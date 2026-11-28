@@ -1,4 +1,4 @@
-# Volta · Web de negocio (nombre provisional)
+# Jovian Code · Web de negocio
 
 Web para vender páginas web a negocios. La idea: tus webs son **escaparates
 de una calle de noche**. Cada tienda tiene su letrero de neón, una marquesina con luz LED y la
@@ -13,8 +13,8 @@ se cargan de Google, así que va más rápida y no hay problemas con el RGPD.
 
 - **La calle.** Nueve escaparates (2 clientes reales y 7 maquetas). Los
   letreros se encienden con un parpadeo al verlos. Al pasar el ratón, la web
-  se desplaza dentro del cristal, como si te asomaras. En el móvil la calle
-  se recorre deslizando de lado.
+  se desplaza dentro del cristal, como si te asomaras. En el móvil las tiendas
+  van una debajo de otra y la calle se recorre bajando.
 - **El local vacío.** La llamada a la acción tiene forma de local con la
   persiana a medio subir.
 - **Cómo funciona.** Cuatro pasos unidos por un cable. Al llegar a esa parte,
@@ -26,16 +26,35 @@ se cargan de Google, así que va más rápida y no hay problemas con el RGPD.
 - Si el sistema tiene activado «reducir movimiento», no hay parpadeos ni
   animaciones. Sin JavaScript, todo se ve encendido.
 
-## Cambiar el nombre de la marca
+## Marca e ilustraciones
 
-El nombre provisional es **Volta**. Para cambiarlo:
+La marca es **Jovian Code** («jovian» = de Júpiter). El logotipo está en
+`assets/img/` como SVG, con el texto ya convertido en trazos (se ve igual
+aunque no carguen las fuentes):
 
-1. En `index.html`, busca y reemplaza `Volta` y `VOLTA` (cabecera, ticket,
-   pie, título y mensajes de WhatsApp).
-2. Cambia el dibujo del logotipo si ya no encaja: es el `<svg class="brand__mark">`
-   de la cabecera y `assets/img/favicon.svg`.
-3. Vuelve a hacer `assets/img/og.jpg`, la imagen que se ve al compartir el
-   enlace: es una captura de 1200 × 630 de la portada.
+- `logo.svg`: logo horizontal para fondo oscuro (el que usa la web).
+- `logo-dark.svg`: el mismo para fondo claro.
+- `logo-symbol.svg` / `logo-symbol-dark.svg`: solo el símbolo `<Júpiter>`.
+- `favicon.svg` y `apple-touch-icon.png` (180 × 180): icono de la pestaña y
+  del iPhone, con fondo azul noche para que se vea en pestañas claras.
+
+Las ilustraciones salen de ChatGPT y están preparadas para la web (recortadas
+y en WebP):
+
+- `skyline-1100.webp` / `skyline-2140.webp`: la ciudad de la portada.
+- `shopfront.webp`: la fachada de todas las tiendas. Se le borró el tubo del
+  letrero para dibujarlo con CSS en el color de cada tienda.
+- `garage.webp`: el local vacío con la persiana a medio subir.
+
+El letrero, la web del escaparate y el cartel de la puerta se colocan encima
+de la fachada con porcentajes medidos sobre el dibujo (ver `.shop__sign`,
+`.shop__window` y `.shop__door` en el CSS). Si cambias la ilustración, hay que
+volver a medirlos.
+
+`og.jpg` (1200 × 630) es la imagen que se ve al compartir el enlace: logo,
+titular y la ciudad.
+
+Falta: la farola nueva (la actual está hecha con CSS).
 
 ## Datos que cambiarán
 
@@ -61,10 +80,28 @@ El nombre provisional es **Volta**. Para cambiarlo:
 3. Si es un cliente real, añade la clase `shop--real` y cambia el cartel a
    `<span class="shop__tag shop__tag--open">Abierto</span>`.
 
+## La entrada del interruptor
+
+La primera vez que alguien abre la web ve la calle a oscuras y un interruptor.
+Al pulsarlo suena el clic y un zumbido eléctrico, la luz parpadea y aparece
+la web (1,5 s). Hay un botón «Saltar» y también vale la tecla Escape.
+
+- **Solo sale la primera vez:** el navegador lo recuerda en `localStorage`
+  con la clave `jovian-intro-seen`. Para volver a verla, abre la web en una
+  ventana de incógnito.
+- **Por qué hay que pulsar:** los navegadores no dejan que una web suene sola
+  al abrirse. El clic en el interruptor es lo que da permiso para el sonido.
+- **Los sonidos** se generan con código (Web Audio): no hay archivos que
+  descargar ni derechos que pagar. Si grabas los tuyos, ponlos en
+  `assets/sounds/` y escribe sus rutas en `INTRO_SOUNDS`, al principio de la
+  parte de la entrada en `js/script.js`.
+- **Seguridad:** si `script.js` no llegara a cargar, la entrada se quita sola
+  a los 4 segundos, para que nadie se quede atrapado a oscuras.
+
 ## Al cambiar el CSS o el JavaScript
 
-En `index.html`, los archivos se cargan como `css/style.css?v=2` y
-`js/script.js?v=2`. Cuando cambies alguno, sube ese número (`?v=3`…). Si no,
+En `index.html`, los archivos se cargan como `css/style.css?v=3` y
+`js/script.js?v=3`. Cuando cambies alguno, sube ese número (`?v=4`…). Si no,
 los navegadores que ya visitaron la web pueden seguir usando la versión vieja
 que tienen guardada y la página se ve rota hasta que pasa la caché.
 

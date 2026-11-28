@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Volta · Webs para negocios, terminadas antes de pagar</title>
+  <title>Jovian Code · Webs para negocios, terminadas antes de pagar</title>
   <meta name="description" content="Páginas web a medida para negocios desde 350 € + IVA. Ves tu web terminada antes de pagar y solo pagas si te convence." />
   <meta name="theme-color" content="#0b1020" />
 
@@ -11,7 +11,7 @@
        absoluta: cámbiala cuando la web tenga su dominio definitivo. -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_ES" />
-  <meta property="og:title" content="Volta · Tu negocio, con la luz encendida" />
+  <meta property="og:title" content="Jovian Code · Tu negocio, con la luz encendida" />
   <meta property="og:description" content="Webs para negocios desde 350 € + IVA. La ves terminada antes de pagar." />
   <meta property="og:image" content="https://codebyjavier.github.io/Portafolio/assets/img/og.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -19,6 +19,7 @@
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
   <!-- Fuentes alojadas en la propia web: carga más rápida y sin enviar datos
        de los visitantes a Google (Google Fonts da problemas con el RGPD) -->
   <link rel="preload" href="assets/fonts/big-shoulders-display-800.woff2" as="font" type="font/woff2" crossorigin />
@@ -26,10 +27,29 @@
   <!-- ?v=… es la "versión" del archivo: al cambiar el CSS o el JS, sube el
        número para que los navegadores descarguen el nuevo en vez de usar el
        que tenían guardado (con el mismo nombre que el del portafolio antiguo) -->
-  <link rel="stylesheet" href="css/style.css?v=2" />
-  <!-- Marca que hay JavaScript: así los neones empiezan apagados solo si
-       después se van a poder encender -->
-  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="css/style.css?v=6" />
+  <!-- Antes de pintar nada:
+       - "js": hay JavaScript, así los neones empiezan apagados solo si después
+         se van a poder encender.
+       - "intro-pending": es la primera visita, así que se enseña la entrada del
+         interruptor. Si script.js no llega a cargar, a los 4 s se quita sola
+         para que nadie se quede atrapado en una pantalla a oscuras. -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      try {
+        if (!localStorage.getItem("jovian-intro-seen")) {
+          root.classList.add("intro-pending");
+          setTimeout(function () {
+            if (!window.introReady) root.classList.remove("intro-pending");
+          }, 4000);
+        }
+      } catch (error) {
+        /* Sin acceso a localStorage (modo privado estricto): sin entrada */
+      }
+    })();
+  </script>
 </head>
 <body>
   <!-- Iconos: se dibujan una vez y se reutilizan con <use href="#i-..."> -->
@@ -40,21 +60,27 @@
     <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></symbol>
   </svg>
 
+  <!-- ===================== Entrada: el interruptor ===================== -->
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle" aria-describedby="introHint">
+    <span class="intro__flash" aria-hidden="true"></span>
+    <img class="intro__brand" src="assets/img/logo.svg" width="258" height="40" alt="Jovian Code" />
+    <div class="intro__center">
+      <p class="intro__title" id="introTitle">La calle está a oscuras</p>
+      <button class="intro__switch" id="introSwitch" type="button" aria-pressed="false" aria-label="Encender la luz y entrar">
+        <span class="intro__lever" aria-hidden="true"></span>
+      </button>
+      <p class="intro__hint" id="introHint">Pulsa el interruptor para encenderla · <span>con sonido</span></p>
+    </div>
+    <button class="intro__skip" id="introSkip" type="button">Saltar <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></button>
+  </div>
+
   <a class="skip-link" href="#main">Saltar al contenido</a>
 
   <!-- ===================== Cabecera ===================== -->
   <header class="site-header" id="header">
     <div class="container site-header__inner">
-      <a class="brand" href="#inicio" aria-label="Volta, ir al inicio">
-        <!-- Logotipo provisional: una pila de Volta (discos apilados) con su chispa -->
-        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-          <rect x="7" y="6" width="18" height="4" rx="2" fill="currentColor" />
-          <rect x="7" y="12" width="18" height="4" rx="2" fill="currentColor" opacity=".55" />
-          <rect x="7" y="18" width="18" height="4" rx="2" fill="currentColor" />
-          <rect x="7" y="24" width="18" height="4" rx="2" fill="currentColor" opacity=".55" />
-          <path d="M27 2.5 24.6 7h3l-3.2 5" fill="none" stroke="#ffc874" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="brand__spark" />
-        </svg>
-        <span class="brand__name">Volta</span>
+      <a class="brand" href="#inicio">
+        <img class="brand__logo" src="assets/img/logo.svg" width="258" height="40" alt="Jovian Code, ir al inicio" />
       </a>
 
       <nav class="site-nav" id="menu" aria-label="Principal">
@@ -65,7 +91,7 @@
           <li><a href="#recomienda">Recomienda</a></li>
           <li><a href="#preguntas">Preguntas</a></li>
         </ul>
-        <a class="btn btn--lamp site-nav__cta" href="https://wa.me/34627579975" target="_blank" rel="noopener" data-wa data-wa-message="Hola, he visto la web de Volta y me interesa una página para mi negocio.">
+        <a class="btn btn--lamp site-nav__cta" href="https://wa.me/34627579975" target="_blank" rel="noopener" data-wa data-wa-message="Hola, he visto la web de Jovian Code y me interesa una página para mi negocio.">
           <svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg>
           Escribir por WhatsApp
         </a>
@@ -90,18 +116,14 @@
           Tu negocio,<br />
           con la <span class="hero__glow">luz</span> encendida
         </h1>
-        <p class="hero__text">
-          Antes de entrar, la gente busca en el móvil. Si tu negocio no tiene web, para ellos
-          está a oscuras. Una web a medida, lista en una o dos semanas.
-        </p>
+        <p class="hero__text">Tu web a medida en una o dos semanas. Solo pagas si te convence.</p>
         <div class="hero__actions">
-          <a class="btn btn--lamp" href="https://wa.me/34627579975" target="_blank" rel="noopener" data-wa data-wa-message="Hola, he visto la web de Volta y me interesa una página para mi negocio.">
+          <a class="btn btn--lamp" href="https://wa.me/34627579975" target="_blank" rel="noopener" data-wa data-wa-message="Hola, he visto la web de Jovian Code y me interesa una página para mi negocio.">
             <svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg>
             Escribir por WhatsApp
           </a>
           <a class="btn btn--line" href="#calle">Pasear por la calle</a>
         </div>
-        <p class="hero__promise"><strong>Pagas al final.</strong> La ves terminada y solo pagas si te convence.</p>
       </div>
 
       <!-- Farola: su luz cae sobre la portada -->
@@ -111,7 +133,7 @@
         <span class="lamp__pole"></span>
       </div>
 
-      <img class="hero__skyline" src="assets/img/skyline.svg" width="1440" height="260" alt="" />
+      <img class="hero__skyline" src="assets/img/skyline-2140.webp" srcset="assets/img/skyline-1100.webp 1100w, assets/img/skyline-2140.webp 2140w" sizes="100vw" width="2140" height="676" alt="" />
       <div class="hero__ground" aria-hidden="true"></div>
     </section>
 
@@ -119,203 +141,171 @@
     <section class="street" id="calle" aria-labelledby="streetTitle">
       <div class="container">
         <div class="street__head">
-          <p class="label">Calle de las webs · nº 1 al 9</p>
           <h2 class="title title--night" id="streetTitle">Pasea por la calle</h2>
           <p class="street__intro">
-            Cada escaparate es una web. Los que tienen el cartel de <strong class="tag-word tag-word--open">Abierto</strong>
-            son negocios reales; el resto son <strong class="tag-word">maquetas</strong> para que veas estilos distintos.
-            Pulsa un escaparate para entrar en la web; en el ordenador, pasa el ratón por encima para asomarte.
+            Cada escaparate es una web. Los del cartel <strong class="tag-word tag-word--open">Abierto</strong> son clientes reales.
           </p>
         </div>
 
-        <p class="street__swipe" aria-hidden="true">Desliza para recorrer la calle <svg class="icon"><use href="#i-arrow" /></svg></p>
-
         <ul class="street__list">
-          <li class="shop shop--real" style="--neon: #ffb347; --wall: #2b211a">
+          <li class="shop shop--real" style="--neon: #ffb347">
             <article class="shop__inner">
-              <p class="shop__sign" aria-hidden="true"><span>Cafetería</span></p>
-              <div class="shop__canopy" aria-hidden="true"></div>
-              <div class="shop__front" aria-hidden="true">
+              <div class="shop__facade" aria-hidden="true">
+                <p class="shop__sign"><span>Cafetería</span></p>
                 <div class="shop__window">
-                  <img class="shop__screen" src="assets/shots/alambique-480.webp" srcset="assets/shots/alambique-480.webp 480w, assets/shots/alambique-720.webp 720w" sizes="(max-width: 700px) 78vw, 360px" width="720" height="1350" loading="lazy" alt="" />
+                  <img class="shop__screen" src="assets/shots/alambique-480.webp" srcset="assets/shots/alambique-480.webp 480w, assets/shots/alambique-720.webp 720w" sizes="(max-width: 699px) 56vw, 250px" width="720" height="1350" loading="lazy" alt="" />
                   <img class="shop__phone" src="assets/shots/alambique-movil.webp" width="180" height="389" loading="lazy" alt="" />
                 </div>
                 <div class="shop__door"><span class="shop__tag shop__tag--open">Abierto</span></div>
               </div>
               <div class="shop__info">
-                <p class="shop__number">nº 1</p>
                 <h3 class="shop__name">
                   <a class="shop__link" href="https://www.cafeteriaoalambique.es/" target="_blank" rel="noopener">O Alambique<span class="sr-only"> (cafetería en verín, cliente real; se abre en una pestaña nueva)</span></a>
                 </h3>
-                <p class="shop__meta">Cafetería en Verín · <span class="shop__status">Cliente real</span></p>
                 <svg class="shop__go icon" aria-hidden="true"><use href="#i-out" /></svg>
               </div>
             </article>
           </li>
-          <li class="shop shop--real" style="--neon: #ffd36b; --wall: #1f1c18">
+          <li class="shop shop--real" style="--neon: #ffd36b">
             <article class="shop__inner">
-              <p class="shop__sign" aria-hidden="true"><span>Numismática</span></p>
-              <div class="shop__canopy" aria-hidden="true"></div>
-              <div class="shop__front" aria-hidden="true">
+              <div class="shop__facade" aria-hidden="true">
+                <p class="shop__sign"><span>Numismática</span></p>
                 <div class="shop__window">
-                  <img class="shop__screen" src="assets/shots/auriense-480.webp" srcset="assets/shots/auriense-480.webp 480w, assets/shots/auriense-720.webp 720w" sizes="(max-width: 700px) 78vw, 360px" width="720" height="1350" loading="lazy" alt="" />
+                  <img class="shop__screen" src="assets/shots/auriense-480.webp" srcset="assets/shots/auriense-480.webp 480w, assets/shots/auriense-720.webp 720w" sizes="(max-width: 699px) 56vw, 250px" width="720" height="1350" loading="lazy" alt="" />
                   <img class="shop__phone" src="assets/shots/auriense-movil.webp" width="180" height="389" loading="lazy" alt="" />
                 </div>
                 <div class="shop__door"><span class="shop__tag shop__tag--open">Abierto</span></div>
               </div>
               <div class="shop__info">
-                <p class="shop__number">nº 2</p>
                 <h3 class="shop__name">
                   <a class="shop__link" href="https://auriensecollections.com/" target="_blank" rel="noopener">Auriense Collections<span class="sr-only"> (tienda online de numismática, cliente real; se abre en una pestaña nueva)</span></a>
                 </h3>
-                <p class="shop__meta">Tienda online de numismática · <span class="shop__status">Cliente real</span></p>
                 <svg class="shop__go icon" aria-hidden="true"><use href="#i-out" /></svg>
               </div>
             </article>
           </li>
-          <li class="shop" style="--neon: #ff7a66; --wall: #26221f">
+          <li class="shop" style="--neon: #ff7a66">
             <article class="shop__inner">
-              <p class="shop__sign" aria-hidden="true"><span>Reformas</span></p>
-              <div class="shop__canopy" aria-hidden="true"></div>
-              <div class="shop__front" aria-hidden="true">
+              <div class="shop__facade" aria-hidden="true">
+                <p class="shop__sign"><span>Reformas</span></p>
                 <div class="shop__window">
-                  <img class="shop__screen" src="assets/shots/reformas-480.webp" srcset="assets/shots/reformas-480.webp 480w, assets/shots/reformas-720.webp 720w" sizes="(max-width: 700px) 78vw, 360px" width="720" height="1350" loading="lazy" alt="" />
+                  <img class="shop__screen" src="assets/shots/reformas-480.webp" srcset="assets/shots/reformas-480.webp 480w, assets/shots/reformas-720.webp 720w" sizes="(max-width: 699px) 56vw, 250px" width="720" height="1350" loading="lazy" alt="" />
                   <img class="shop__phone" src="assets/shots/reformas-movil.webp" width="180" height="389" loading="lazy" alt="" />
                 </div>
                 <div class="shop__door"><span class="shop__tag">Maqueta</span></div>
               </div>
               <div class="shop__info">
-                <p class="shop__number">nº 3</p>
                 <h3 class="shop__name">
                   <a class="shop__link" href="https://codebyjavier.github.io/Renova-Hogar/" target="_blank" rel="noopener">Renova Hogar<span class="sr-only"> (empresa de reformas, maqueta; se abre en una pestaña nueva)</span></a>
                 </h3>
-                <p class="shop__meta">Empresa de reformas · <span class="shop__status">Maqueta</span></p>
                 <svg class="shop__go icon" aria-hidden="true"><use href="#i-out" /></svg>
               </div>
             </article>
           </li>
-          <li class="shop" style="--neon: #5ee7ff; --wall: #1b2427">
+          <li class="shop" style="--neon: #5ee7ff">
             <article class="shop__inner">
-              <p class="shop__sign" aria-hidden="true"><span>Clínica dental</span></p>
-              <div class="shop__canopy" aria-hidden="true"></div>
-              <div class="shop__front" aria-hidden="true">
+              <div class="shop__facade" aria-hidden="true">
+                <p class="shop__sign"><span>Clínica dental</span></p>
                 <div class="shop__window">
-                  <img class="shop__screen" src="assets/shots/clinica-480.webp" srcset="assets/shots/clinica-480.webp 480w, assets/shots/clinica-720.webp 720w" sizes="(max-width: 700px) 78vw, 360px" width="720" height="1350" loading="lazy" alt="" />
+                  <img class="shop__screen" src="assets/shots/clinica-480.webp" srcset="assets/shots/clinica-480.webp 480w, assets/shots/clinica-720.webp 720w" sizes="(max-width: 699px) 56vw, 250px" width="720" height="1350" loading="lazy" alt="" />
                   <img class="shop__phone" src="assets/shots/clinica-movil.webp" width="180" height="389" loading="lazy" alt="" />
                 </div>
                 <div class="shop__door"><span class="shop__tag">Maqueta</span></div>
               </div>
               <div class="shop__info">
-                <p class="shop__number">nº 4</p>
                 <h3 class="shop__name">
                   <a class="shop__link" href="https://codebyjavier.github.io/Clinica-Dental/" target="_blank" rel="noopener">Aurora Dental<span class="sr-only"> (clínica dental, maqueta; se abre en una pestaña nueva)</span></a>
                 </h3>
-                <p class="shop__meta">Clínica dental · <span class="shop__status">Maqueta</span></p>
                 <svg class="shop__go icon" aria-hidden="true"><use href="#i-out" /></svg>
               </div>
             </article>
           </li>
-          <li class="shop" style="--neon: #ff6fae; --wall: #2a1f25">
+          <li class="shop" style="--neon: #ff6fae">
             <article class="shop__inner">
-              <p class="shop__sign" aria-hidden="true"><span>Peluquería</span></p>
-              <div class="shop__canopy" aria-hidden="true"></div>
-              <div class="shop__front" aria-hidden="true">
+              <div class="shop__facade" aria-hidden="true">
+                <p class="shop__sign"><span>Peluquería</span></p>
                 <div class="shop__window">
-                  <img class="shop__screen" src="assets/shots/peluqueria-480.webp" srcset="assets/shots/peluqueria-480.webp 480w, assets/shots/peluqueria-720.webp 720w" sizes="(max-width: 700px) 78vw, 360px" width="720" height="1350" loading="lazy" alt="" />
+                  <img class="shop__screen" src="assets/shots/peluqueria-480.webp" srcset="assets/shots/peluqueria-480.webp 480w, assets/shots/peluqueria-720.webp 720w" sizes="(max-width: 699px) 56vw, 250px" width="720" height="1350" loading="lazy" alt="" />
                   <img class="shop__phone" src="assets/shots/peluqueria-movil.webp" width="180" height="389" loading="lazy" alt="" />
                 </div>
                 <div class="shop__door"><span class="shop__tag">Maqueta</span></div>
               </div>
               <div class="shop__info">
-                <p class="shop__number">nº 5</p>
                 <h3 class="shop__name">
                   <a class="shop__link" href="https://codebyjavier.github.io/Peluqueria/" target="_blank" rel="noopener">Alma Studio<span class="sr-only"> (peluquería, maqueta; se abre en una pestaña nueva)</span></a>
                 </h3>
-                <p class="shop__meta">Peluquería · <span class="shop__status">Maqueta</span></p>
                 <svg class="shop__go icon" aria-hidden="true"><use href="#i-out" /></svg>
               </div>
             </article>
           </li>
-          <li class="shop" style="--neon: #ffd84d; --wall: #202226">
+          <li class="shop" style="--neon: #ffd84d">
             <article class="shop__inner">
-              <p class="shop__sign" aria-hidden="true"><span>Taller</span></p>
-              <div class="shop__canopy" aria-hidden="true"></div>
-              <div class="shop__front" aria-hidden="true">
+              <div class="shop__facade" aria-hidden="true">
+                <p class="shop__sign"><span>Taller</span></p>
                 <div class="shop__window">
-                  <img class="shop__screen" src="assets/shots/taller-480.webp" srcset="assets/shots/taller-480.webp 480w, assets/shots/taller-720.webp 720w" sizes="(max-width: 700px) 78vw, 360px" width="720" height="1350" loading="lazy" alt="" />
+                  <img class="shop__screen" src="assets/shots/taller-480.webp" srcset="assets/shots/taller-480.webp 480w, assets/shots/taller-720.webp 720w" sizes="(max-width: 699px) 56vw, 250px" width="720" height="1350" loading="lazy" alt="" />
                   <img class="shop__phone" src="assets/shots/taller-movil.webp" width="180" height="389" loading="lazy" alt="" />
                 </div>
                 <div class="shop__door"><span class="shop__tag">Maqueta</span></div>
               </div>
               <div class="shop__info">
-                <p class="shop__number">nº 6</p>
                 <h3 class="shop__name">
                   <a class="shop__link" href="https://codebyjavier.github.io/Taller-Mecanico/" target="_blank" rel="noopener">Taller Bravo<span class="sr-only"> (taller mecánico, maqueta; se abre en una pestaña nueva)</span></a>
                 </h3>
-                <p class="shop__meta">Taller mecánico · <span class="shop__status">Maqueta</span></p>
                 <svg class="shop__go icon" aria-hidden="true"><use href="#i-out" /></svg>
               </div>
             </article>
           </li>
-          <li class="shop" style="--neon: #a6f5bd; --wall: #232620">
+          <li class="shop" style="--neon: #a6f5bd">
             <article class="shop__inner">
-              <p class="shop__sign" aria-hidden="true"><span>Casa rural</span></p>
-              <div class="shop__canopy" aria-hidden="true"></div>
-              <div class="shop__front" aria-hidden="true">
+              <div class="shop__facade" aria-hidden="true">
+                <p class="shop__sign"><span>Casa rural</span></p>
                 <div class="shop__window">
-                  <img class="shop__screen" src="assets/shots/casa-rural-480.webp" srcset="assets/shots/casa-rural-480.webp 480w, assets/shots/casa-rural-720.webp 720w" sizes="(max-width: 700px) 78vw, 360px" width="720" height="1350" loading="lazy" alt="" />
+                  <img class="shop__screen" src="assets/shots/casa-rural-480.webp" srcset="assets/shots/casa-rural-480.webp 480w, assets/shots/casa-rural-720.webp 720w" sizes="(max-width: 699px) 56vw, 250px" width="720" height="1350" loading="lazy" alt="" />
                   <img class="shop__phone" src="assets/shots/casa-rural-movil.webp" width="180" height="389" loading="lazy" alt="" />
                 </div>
                 <div class="shop__door"><span class="shop__tag">Maqueta</span></div>
               </div>
               <div class="shop__info">
-                <p class="shop__number">nº 7</p>
                 <h3 class="shop__name">
                   <a class="shop__link" href="https://codebyjavier.github.io/demo-casa-rural/" target="_blank" rel="noopener">Casa Verdés<span class="sr-only"> (casa rural y apartamentos, maqueta; se abre en una pestaña nueva)</span></a>
                 </h3>
-                <p class="shop__meta">Casa rural y apartamentos · <span class="shop__status">Maqueta</span></p>
                 <svg class="shop__go icon" aria-hidden="true"><use href="#i-out" /></svg>
               </div>
             </article>
           </li>
-          <li class="shop" style="--neon: #f1eeff; --wall: #1d1d22">
+          <li class="shop" style="--neon: #f1eeff">
             <article class="shop__inner">
-              <p class="shop__sign" aria-hidden="true"><span>Fotografía</span></p>
-              <div class="shop__canopy" aria-hidden="true"></div>
-              <div class="shop__front" aria-hidden="true">
+              <div class="shop__facade" aria-hidden="true">
+                <p class="shop__sign"><span>Fotografía</span></p>
                 <div class="shop__window">
-                  <img class="shop__screen" src="assets/shots/fotografo-480.webp" srcset="assets/shots/fotografo-480.webp 480w, assets/shots/fotografo-720.webp 720w" sizes="(max-width: 700px) 78vw, 360px" width="720" height="1350" loading="lazy" alt="" />
+                  <img class="shop__screen" src="assets/shots/fotografo-480.webp" srcset="assets/shots/fotografo-480.webp 480w, assets/shots/fotografo-720.webp 720w" sizes="(max-width: 699px) 56vw, 250px" width="720" height="1350" loading="lazy" alt="" />
                   <img class="shop__phone" src="assets/shots/fotografo-movil.webp" width="180" height="389" loading="lazy" alt="" />
                 </div>
                 <div class="shop__door"><span class="shop__tag">Maqueta</span></div>
               </div>
               <div class="shop__info">
-                <p class="shop__number">nº 8</p>
                 <h3 class="shop__name">
                   <a class="shop__link" href="https://codebyjavier.github.io/demo-fotografo/" target="_blank" rel="noopener">Iria Seoane<span class="sr-only"> (fotógrafa de paisaje, maqueta; se abre en una pestaña nueva)</span></a>
                 </h3>
-                <p class="shop__meta">Fotógrafa de paisaje · <span class="shop__status">Maqueta</span></p>
                 <svg class="shop__go icon" aria-hidden="true"><use href="#i-out" /></svg>
               </div>
             </article>
           </li>
-          <li class="shop" style="--neon: #6dfdb1; --wall: #1d2620">
+          <li class="shop" style="--neon: #6dfdb1">
             <article class="shop__inner">
-              <p class="shop__sign" aria-hidden="true"><span>Aventura</span></p>
-              <div class="shop__canopy" aria-hidden="true"></div>
-              <div class="shop__front" aria-hidden="true">
+              <div class="shop__facade" aria-hidden="true">
+                <p class="shop__sign"><span>Aventura</span></p>
                 <div class="shop__window">
-                  <img class="shop__screen" src="assets/shots/parque-480.webp" srcset="assets/shots/parque-480.webp 480w, assets/shots/parque-720.webp 720w" sizes="(max-width: 700px) 78vw, 360px" width="720" height="1350" loading="lazy" alt="" />
+                  <img class="shop__screen" src="assets/shots/parque-480.webp" srcset="assets/shots/parque-480.webp 480w, assets/shots/parque-720.webp 720w" sizes="(max-width: 699px) 56vw, 250px" width="720" height="1350" loading="lazy" alt="" />
                   <img class="shop__phone" src="assets/shots/parque-movil.webp" width="180" height="389" loading="lazy" alt="" />
                 </div>
                 <div class="shop__door"><span class="shop__tag">Maqueta</span></div>
               </div>
               <div class="shop__info">
-                <p class="shop__number">nº 9</p>
                 <h3 class="shop__name">
                   <a class="shop__link" href="https://codebyjavier.github.io/demo-parque-aventura/" target="_blank" rel="noopener">Ramaxe<span class="sr-only"> (parque de aventura, maqueta; se abre en una pestaña nueva)</span></a>
                 </h3>
-                <p class="shop__meta">Parque de aventura · <span class="shop__status">Maqueta</span></p>
                 <svg class="shop__go icon" aria-hidden="true"><use href="#i-out" /></svg>
               </div>
             </article>
@@ -324,11 +314,10 @@
 
         <!-- El local vacío: la llamada a la acción con forma de escaparate -->
         <div class="vacant">
-          <div class="vacant__shutter" aria-hidden="true"><span class="vacant__gap"></span></div>
+          <div class="vacant__facade" aria-hidden="true"><p class="vacant__neon">Tu negocio<span class="vacant__cursor"></span></p></div>
           <div class="vacant__body">
-            <p class="vacant__sign">Local disponible</p>
             <h2 class="vacant__title">El próximo escaparate puede ser el tuyo</h2>
-            <p>Cuenta qué negocio tienes y recibe tu web terminada para verla. No pagas nada hasta que te convenza.</p>
+            <p>Recibe tu web terminada y paga solo si te convence.</p>
             <a class="btn btn--lamp" href="https://wa.me/34627579975" target="_blank" rel="noopener" data-wa data-wa-message="Hola, tengo un negocio y me gustaría ver cómo quedaría mi web.">
               <svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg>
               Quiero el mío
@@ -345,9 +334,7 @@
     <section class="section" id="como-funciona" aria-labelledby="stepsTitle">
       <div class="container">
         <div class="section-head">
-          <p class="label">Cómo funciona</p>
           <h2 class="title" id="stepsTitle">Así se enciende una web</h2>
-          <p class="section-head__text">Cuatro pasos. El único que cuesta dinero es el último, y solo si quieres.</p>
         </div>
 
         <ol class="circuit" data-circuit>
@@ -355,25 +342,21 @@
             <span class="circuit__bulb" aria-hidden="true"></span>
             <p class="circuit__num">01</p>
             <h3>Escribes por WhatsApp</h3>
-            <p>Qué negocio tienes y qué te gustaría que viera la gente. Sin formularios ni llamadas comerciales.</p>
           </li>
           <li class="circuit__step">
             <span class="circuit__bulb" aria-hidden="true"></span>
             <p class="circuit__num">02</p>
             <h3>Se hace con tus datos</h3>
-            <p>Nombre, servicios, fotos, horario y precios. Tú no tienes que preparar nada técnico.</p>
           </li>
           <li class="circuit__step">
             <span class="circuit__bulb" aria-hidden="true"></span>
             <p class="circuit__num">03</p>
             <h3>La ves terminada</h3>
-            <p>Te llega un enlace para verla en el móvil, como la verán tus clientes. En una o dos semanas.</p>
           </li>
           <li class="circuit__step">
             <span class="circuit__bulb" aria-hidden="true"></span>
             <p class="circuit__num">04</p>
             <h3>Pagas si te convence</h3>
-            <p>Si te gusta, se publica y pagas. Si no, no pagas nada. Así de sencillo.</p>
           </li>
         </ol>
       </div>
@@ -383,23 +366,15 @@
     <section class="section section--paper" id="precio" aria-labelledby="priceTitle">
       <div class="container price">
         <div class="price__text">
-          <p class="label">Qué incluye</p>
           <h2 class="title" id="priceTitle">Un precio que cabe en un ticket</h2>
-          <p>Sin cuotas mensuales ni letra pequeña. Esto es lo que lleva cada web:</p>
-          <dl class="includes">
-            <div><dt>Diseño a medida</dt><dd>Hecha para tu negocio, no una plantilla con tu logo encima.</dd></div>
-            <div><dt>Pensada para el móvil</dt><dd>Es donde te van a buscar casi todos tus clientes.</dd></div>
-            <div><dt>Botón de WhatsApp</dt><dd>Para que te escriban con un toque, sin copiar números.</dd></div>
-            <div><dt>Lo básico para Google</dt><dd>Títulos, descripciones y velocidad para que te encuentren.</dd></div>
-            <div><dt>Cambios el primer mes</dt><dd>Un precio, una foto, el horario: gratis durante el primer mes.</dd></div>
-          </dl>
+          <p>Pago único, sin cuotas ni letra pequeña.</p>
         </div>
 
         <!-- El ticket es texto real: se puede leer con lector de pantalla y copiar -->
         <figure class="ticket" aria-labelledby="ticketCaption">
           <figcaption class="sr-only" id="ticketCaption">Resumen del precio en forma de ticket de caja</figcaption>
           <div class="ticket__paper">
-            <p class="ticket__brand">VOLTA</p>
+            <p class="ticket__brand">JOVIAN CODE</p>
             <p class="ticket__sub">Webs para negocios</p>
             <p class="ticket__meta"><span>Ticket nº 0001</span><span data-ticket-date>—</span></p>
             <ul class="ticket__lines">
@@ -414,12 +389,6 @@
             <p class="ticket__note">+ IVA · pago único · sin cuotas</p>
             <p class="ticket__today"><span>Hoy pagas</span><span>0,00 €</span></p>
             <p class="ticket__note">Pagas solo si te convence</p>
-            <div class="ticket__aside">
-              <p>Aparte, a tu nombre (Hostinger):</p>
-              <p class="ticket__row"><span>Alojamiento 4 años</span><span>~125–145 €</span></p>
-              <p class="ticket__small">plan Premium a 48 meses: unos 2,60–3 € al mes, con el dominio gratis el primer año</p>
-              <p class="ticket__row"><span>Dominio desde el 2.º año</span><span>~10–15 €/año</span></p>
-            </div>
             <p class="ticket__thanks">*** Gracias por su visita ***</p>
             <span class="ticket__barcode" aria-hidden="true"></span>
           </div>
@@ -431,13 +400,8 @@
     <section class="section" id="recomienda" aria-labelledby="referTitle">
       <div class="container refer">
         <div class="refer__text">
-          <p class="label">Recomienda y gana</p>
           <h2 class="title" id="referTitle">¿Conoces un negocio sin web?</h2>
-          <p>
-            Rotulistas, gestorías, interioristas, proveedores de hostelería&hellip; si tratas con negocios,
-            seguro que conoces alguno que la necesita. Si lo presentas y acaba teniendo su web,
-            te llevas una parte.
-          </p>
+          <p>Si lo presentas y acaba teniendo su web, te llevas una parte.</p>
           <a class="btn btn--ink" href="https://wa.me/34627579975" target="_blank" rel="noopener" data-wa data-wa-message="Hola, conozco negocios que necesitan web y me interesa el programa de recomendación.">
             <svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg>
             Quiero recomendar
@@ -452,7 +416,6 @@
           <dl class="coupon__terms">
             <div><dt>Ejemplo</dt><dd>web de 350 € → <strong>52,50 € para ti</strong></dd></div>
             <div><dt>Cuándo cobras</dt><dd>en cuanto el cliente paga su web</dd></div>
-            <div><dt>Límite</dt><dd>ninguno: cada negocio cuenta</dd></div>
           </dl>
         </div>
       </div>
@@ -462,7 +425,6 @@
     <section class="section section--paper" id="preguntas" aria-labelledby="faqTitle">
       <div class="container faq-layout">
         <div class="faq-layout__head">
-          <p class="label">Preguntas</p>
           <h2 class="title" id="faqTitle">Lo que se pregunta antes de decir que sí</h2>
           <p>¿Falta la tuya? Escribe por WhatsApp y la respuesta llega el mismo día.</p>
         </div>
@@ -519,8 +481,8 @@
     <section class="closing" aria-labelledby="closingTitle">
       <div class="container closing__inner">
         <h2 class="closing__title" id="closingTitle">Es hora de <span class="hero__glow">encender</span> tu escaparate</h2>
-        <p>Escribe hoy y en una o dos semanas tendrás tu web lista para ver. Sin pagar nada hasta entonces.</p>
-        <a class="btn btn--lamp btn--big" href="https://wa.me/34627579975" target="_blank" rel="noopener" data-wa data-wa-message="Hola, he visto la web de Volta y me interesa una página para mi negocio.">
+        <p>Sin pagar nada hasta que la veas terminada.</p>
+        <a class="btn btn--lamp btn--big" href="https://wa.me/34627579975" target="_blank" rel="noopener" data-wa data-wa-message="Hola, he visto la web de Jovian Code y me interesa una página para mi negocio.">
           <svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg>
           Escribir por WhatsApp
         </a>
@@ -531,17 +493,17 @@
 
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <p class="site-footer__brand">Volta <span>· webs para negocios</span></p>
+      <p class="site-footer__brand"><img src="assets/img/logo.svg" width="258" height="40" alt="Jovian Code" /> <span>webs para negocios</span></p>
       <nav aria-label="Pie de página">
         <a href="#calle">La calle</a>
         <a href="#precio">Precio</a>
         <a href="#recomienda">Recomienda</a>
         <a href="#preguntas">Preguntas</a>
       </nav>
-      <p class="site-footer__legal">© <span data-year>2026</span> Volta</p>
+      <p class="site-footer__legal">© <span data-year>2026</span> Jovian Code</p>
     </div>
   </footer>
 
-  <script src="js/script.js?v=2" defer></script>
+  <script src="js/script.js?v=4" defer></script>
 </body>
 </html>

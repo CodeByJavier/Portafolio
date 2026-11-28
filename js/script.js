@@ -1,5 +1,5 @@
 /**
- * VOLTA — WEB DE NEGOCIO
+ * JOVIAN CODE — WEB DE NEGOCIO
  * JavaScript sin dependencias. Cada módulo "init..." se ejecuta aislado con
  * safeRun(): si uno falla, el resto de la página sigue funcionando.
  *
@@ -9,6 +9,7 @@
  *  - initNeon:    los letreros de las tiendas se encienden al verlos.
  *  - initCircuit: la corriente recorre el cable y enciende las bombillas.
  *  - initTicket:  pone la fecha de hoy en el ticket del precio.
+ *  - initIntro:   entrada de la primera visita (interruptor con sonido).
  */
 (function () {
   "use strict";
@@ -24,6 +25,7 @@
   document.addEventListener("DOMContentLoaded", init);
 
   function init() {
+    safeRun(initIntro);
     safeRun(setFooterYear);
     safeRun(initHeaderScroll);
     safeRun(initMenu);
@@ -37,7 +39,7 @@
     try {
       fn();
     } catch (error) {
-      console.error("[Volta] Error en " + fn.name + ":", error);
+      console.error("[Jovian Code] Error en " + fn.name + ":", error);
     }
   }
 
@@ -294,6 +296,173 @@
     whenVisible([circuit], 0.35, function (el) {
       el.classList.add("is-on");
     });
+  }
+
+  /* =====================================================================
+   * Entrada: interruptor de luz con sonido
+   * Solo en la primera visita (lo recuerda localStorage). El sonido no puede
+   * sonar solo al abrir la página: los navegadores lo bloquean hasta que la
+   * persona pulsa algo. Por eso la entrada es un interruptor: el clic es lo
+   * que da permiso para sonar.
+   * =================================================================== */
+
+  /**
+   * Si un día grabas tus propios sonidos, pon aquí sus rutas, por ejemplo
+   * { click: "assets/sounds/interruptor.mp3", hum: "assets/sounds/zumbido.mp3" }.
+   * Mientras estén vacías, los sonidos se generan con código (Web Audio).
+   */
+  var INTRO_SOUNDS = { click: "", hum: "" };
+
+  var INTRO_STORAGE_KEY = "jovian-intro-seen";
+
+  function initIntro() {
+    var root = document.documentElement;
+    var intro = document.getElementById("intro");
+    window.introReady = true; // el temporizador de seguridad del <head> ya no hace falta
+
+    if (!intro || !root.classList.contains("intro-pending")) return;
+
+    var switchBtn = document.getElementById("introSwitch");
+    var skipBtn = document.getElementById("introSkip");
+    var behind = document.querySelectorAll(".skip-link, .site-header, main, .site-footer");
+    var releaseTrap = trapFocus(intro);
+    var started = false;
+
+    // Lo de detrás no se puede tocar ni leer mientras está la entrada
+    behind.forEach(function (el) { el.inert = true; });
+    focusWhenVisible(switchBtn);
+
+    function markSeen() {
+      try {
+        localStorage.setItem(INTRO_STORAGE_KEY, "1");
+      } catch (error) {
+        /* Sin localStorage: la entrada saldrá en la próxima visita, nada más */
+      }
+    }
+
+    function finish() {
+      markSeen();
+      releaseTrap();
+      behind.forEach(function (el) { el.inert = false; });
+      // Se mantiene visible mientras se funde, aunque ya no haya intro-pending
+      intro.classList.add("is-leaving");
+      root.classList.remove("intro-pending"); // aquí arranca la farola de la portada
+      var title = document.getElementById("heroTitle");
+      if (title) {
+        title.setAttribute("tabindex", "-1");
+        title.focus({ preventScroll: true });
+      }
+      window.setTimeout(function () {
+        intro.classList.remove("is-leaving", "is-on");
+        intro.remove();
+      }, reduceMotion ? 0 : 560);
+    }
+
+    switchBtn.addEventListener("click", function () {
+      if (started) return;
+      started = true;
+      switchBtn.setAttribute("aria-pressed", "true");
+      safeRun(playSwitchOn);
+      intro.classList.add("is-on");
+      // ~1 s de parpadeo y medio segundo de fundido: 1,5 s en total
+      window.setTimeout(finish, reduceMotion ? 150 : 950);
+    });
+
+    skipBtn.addEventListener("click", finish);
+
+    intro.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !started) {
+        started = true;
+        finish();
+      }
+    });
+  }
+
+  /** Sonido del encendido: clic del interruptor + zumbido de neón que parpadea. */
+  function playSwitchOn() {
+    if (INTRO_SOUNDS.click || INTRO_SOUNDS.hum) {
+      [INTRO_SOUNDS.click, INTRO_SOUNDS.hum].forEach(function (src) {
+        if (!src) return;
+        var audio = new Audio(src);
+        audio.volume = 0.6;
+        audio.play().catch(function () {});
+      });
+      return;
+    }
+
+    var AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+
+    var ctx = new AudioCtx();
+    var now = ctx.currentTime;
+    var master = ctx.createGain();
+    master.gain.value = 0.35;
+    master.connect(ctx.destination);
+
+    // 1. Clic: un golpe de ruido muy corto y agudo...
+    var noiseLength = Math.floor(ctx.sampleRate * 0.04);
+    var noiseBuffer = ctx.createBuffer(1, noiseLength, ctx.sampleRate);
+    var data = noiseBuffer.getChannelData(0);
+    for (var i = 0; i < noiseLength; i++) data[i] = Math.random() * 2 - 1;
+    var noise = ctx.createBufferSource();
+    noise.buffer = noiseBuffer;
+    var band = ctx.createBiquadFilter();
+    band.type = "bandpass";
+    band.frequency.value = 3200;
+    band.Q.value = 1.2;
+    var clickGain = ctx.createGain();
+    clickGain.gain.setValueAtTime(0.9, now);
+    clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+    noise.connect(band).connect(clickGain).connect(master);
+    noise.start(now);
+
+    // ...y un golpe grave, el "tac" del plástico
+    var thump = ctx.createOscillator();
+    thump.frequency.setValueAtTime(150, now);
+    thump.frequency.exponentialRampToValueAtTime(60, now + 0.08);
+    var thumpGain = ctx.createGain();
+    thumpGain.gain.setValueAtTime(0.7, now);
+    thumpGain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+    thump.connect(thumpGain).connect(master);
+    thump.start(now);
+    thump.stop(now + 0.1);
+
+    // 2. Zumbido eléctrico: 100 Hz es el zumbido de la red de 50 Hz de España
+    var hum = ctx.createOscillator();
+    hum.type = "sawtooth";
+    hum.frequency.value = 100;
+    var hum2 = ctx.createOscillator();
+    hum2.type = "square";
+    hum2.frequency.value = 50;
+    var hum2Gain = ctx.createGain();
+    hum2Gain.gain.value = 0.35;
+    var low = ctx.createBiquadFilter();
+    low.type = "lowpass";
+    low.frequency.value = 900;
+    var humGain = ctx.createGain();
+    humGain.gain.value = 0;
+    hum.connect(low);
+    hum2.connect(hum2Gain).connect(low);
+    low.connect(humGain).connect(master);
+
+    // El volumen sigue el mismo parpadeo que la luz (@keyframes intro-flicker)
+    var level = 0.22;
+    var flicker = [[0, 0], [0.072, 1], [0.126, 0.1], [0.234, 0.9], [0.288, 0.25], [0.414, 1]];
+    var start = now + 0.04;
+    flicker.forEach(function (step) {
+      humGain.gain.setValueAtTime(step[1] * level, start + step[0]);
+    });
+    humGain.gain.setValueAtTime(level, start + 0.95);
+    humGain.gain.linearRampToValueAtTime(0, start + 1.45);
+
+    hum.start(start);
+    hum2.start(start);
+    hum.stop(start + 1.5);
+    hum2.stop(start + 1.5);
+
+    window.setTimeout(function () {
+      ctx.close();
+    }, 2000);
   }
 
   /* =====================================================================
