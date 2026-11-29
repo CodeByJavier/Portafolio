@@ -1925,20 +1925,22 @@ button {
  * ------------------------------------------------------------------- */
 .closing {
   padding-block: clamp(5rem, 10vw, 8rem);
+  /* La luz sale de abajo en el centro, detrás del botón */
   background:
-    radial-gradient(60% 90% at 85% 100%, rgba(255, 190, 100, 0.16), rgba(255, 190, 100, 0) 70%),
+    radial-gradient(55% 80% at 50% 100%, rgba(255, 190, 100, 0.16), rgba(255, 190, 100, 0) 70%),
     var(--night);
   color: var(--on-night-soft);
 }
 
 .closing__inner {
   display: grid;
-  justify-items: start;
+  justify-items: center;
   gap: 1.2rem;
+  text-align: center;
 }
 
 .closing__title {
-  max-width: 14ch;
+  max-width: 16ch;
   font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(2.2rem, 4.2vw, 3.6rem);
@@ -1946,19 +1948,9 @@ button {
   color: var(--on-night);
 }
 
-.closing__inner > p:not(.closing__phone) {
+.closing__inner > p {
   max-width: 46ch;
   font-size: 1.04rem;
-}
-
-.closing__phone {
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  color: var(--on-night-muted);
-}
-
-.closing__phone a {
-  color: var(--on-night);
 }
 
 /* ---------------------------------------------------------------------
@@ -2008,4 +2000,191 @@ button {
 
 .site-footer a:hover {
   color: var(--on-night);
+}
+
+.site-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+}
+
+.site-footer__legal nav {
+  gap: 0.4rem 1rem;
+}
+
+/* ---------------------------------------------------------------------
+ * Quién hay detrás (dentro de "Cómo funciona")
+ * ------------------------------------------------------------------- */
+.about {
+  display: grid;
+  gap: 1.4rem clamp(2rem, 5vw, 4rem);
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+  padding: clamp(1.5rem, 3vw, 2.2rem);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--on-night-soft);
+}
+
+@media (min-width: 900px) {
+  .about {
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+  }
+}
+
+.about__title {
+  margin-bottom: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--on-night);
+}
+
+.about__text p {
+  max-width: 40ch;
+}
+
+.about__points {
+  list-style: none;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.about__points li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-weight: 500;
+  color: var(--on-night);
+}
+
+.about__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: rgba(255, 200, 116, 0.12);
+  color: var(--lamp);
+}
+
+.about__icon .icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------------------------------------------------------------------
+ * Páginas legales (aviso legal, privacidad, cookies)
+ * ------------------------------------------------------------------- */
+.legal-header {
+  padding-block: 1.2rem;
+  background: var(--night);
+}
+
+.legal-header .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.legal-header img {
+  width: auto;
+  height: 28px;
+}
+
+.legal-header a {
+  color: var(--on-night);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.legal {
+  max-width: 760px;
+  padding-block: clamp(3rem, 7vw, 5rem);
+}
+
+.legal h1 {
+  margin-bottom: 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
+  line-height: 1;
+  color: var(--ink);
+}
+
+.legal__updated {
+  margin-bottom: 2.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.legal h2 {
+  margin-block: 2.2rem 0.6rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.legal p,
+.legal li {
+  max-width: 68ch;
+}
+
+.legal p + p,
+.legal ul {
+  margin-top: 0.7rem;
+}
+
+.legal ul {
+  padding-left: 1.2rem;
+}
+
+.legal li + li {
+  margin-top: 0.35rem;
+}
+
+.legal dl {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.2rem 1.4rem;
+  border-radius: 14px;
+  background: var(--alt);
+}
+
+.legal dl div {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 519px) {
+  .legal dl div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+.legal dt {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.legal a {
+  color: var(--ink);
+}
+
+/* Datos que faltan por rellenar: se ven a la primera para no publicarlos así */
+.todo {
+  padding: 0 0.3em;
+  border-radius: 4px;
+  background: #ffe08a;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
 }

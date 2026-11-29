@@ -32,6 +32,14 @@ se cargan de Google, así que va más rápida y no hay problemas con el RGPD.
 - Si el sistema tiene activado «reducir movimiento», no hay parpadeos ni
   animaciones. Sin JavaScript, todo se ve encendido.
 
+## Páginas legales (pendiente antes de publicar)
+
+`aviso-legal.html`, `privacidad.html` y `cookies.html` están enlazadas desde el
+pie. Los datos que faltan salen **marcados en amarillo**: `[NIF]`,
+`[Dirección]` y `[correo]`. Rellénalos cuando te des de alta como autónomo
+(busca `class="todo"` en los tres archivos y quita esa etiqueta al rellenar).
+No publiques la web definitiva con los huecos.
+
 ## Marca e ilustraciones
 
 La marca es **Jovian Code** («jovian» = de Júpiter). El logotipo está en
