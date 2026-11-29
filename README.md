@@ -3,8 +3,8 @@
 Web para vender páginas web a negocios. La idea: tus webs son **escaparates
 de una calle de noche**. Cada tienda tiene su letrero de neón, una marquesina con luz LED y la
 web dentro del cristal. Los clientes reales llevan el cartel «Abierto»; las
-demos, «Maqueta». Después de la calle amanece, y el resto de la página es
-claro y fácil de leer.
+demos, «Maqueta». Después de la calle se hace de día: el resto de la página
+es claro, plano y minimalista (tarjetas blancas, iconos simples).
 
 HTML, CSS y JavaScript sin librerías. Las fuentes van dentro de la web: no
 se cargan de Google, así que va más rápida y no hay problemas con el RGPD.
@@ -15,12 +15,18 @@ se cargan de Google, así que va más rápida y no hay problemas con el RGPD.
   letreros se encienden con un parpadeo al verlos. Al pasar el ratón, la web
   se desplaza dentro del cristal, como si te asomaras. En el móvil las tiendas
   van una debajo de otra y la calle se recorre bajando.
+- **Logo.** El Júpiter del logo de la cabecera gira despacio: el SVG va
+  dentro del HTML (no como imagen) y el CSS desliza sus bandas.
 - **El local vacío.** La llamada a la acción tiene forma de local con la
   persiana a medio subir.
-- **Cómo funciona.** Cuatro pasos unidos por un cable. Al llegar a esa parte,
-  la corriente recorre el cable y enciende las bombillas una tras otra.
-- **El precio en un ticket de caja**, con la fecha del día. Es texto de verdad,
-  así que se puede copiar y lo lee un lector de pantalla.
+- **Cómo funciona.** Cuatro tarjetas con icono.
+- **Precios.** Un interruptor «Pago único / Mensual» enseña la Web Básica y la
+  Web Completa en esa forma de pago (sin JavaScript se ven las cuatro
+  tarjetas). Las mensuales van en azul noche y muestran también lo que suman
+  los 12 meses de permanencia. Debajo, tienda online, mantenimiento y la
+  explicación del dominio y el alojamiento. Cada precio
+  sale sin IVA y, en pequeño, con IVA. Cada botón abre WhatsApp con un
+  mensaje ya escrito sobre ese paquete.
 - **Programa de recomendación** presentado como un vale recortable.
 - **Preguntas frecuentes** con `<details>` nativo.
 - Si el sistema tiene activado «reducir movimiento», no hay parpadeos ni
@@ -62,7 +68,7 @@ Falta: la farola nueva (la actual está hecha con CSS).
 |---|---|
 | Número de WhatsApp | `js/script.js`, constante `WHATSAPP_NUMBER` (con 34 delante, sin espacios). Cambia todos los botones a la vez. |
 | Teléfono visible | `index.html`, al final («o al 627 57 99 75»). |
-| Precio | `index.html`: el ticket, la línea de la portada y la pregunta del IVA. |
+| Precios | `index.html`: las tarjetas de `#precio`, la línea de la portada, el vale de `#recomienda` y las preguntas del IVA y del plan mensual. |
 | Dirección final de la web | `index.html`, etiqueta `og:image`. Tiene que ser la dirección completa. |
 
 ## Añadir un escaparate nuevo
@@ -111,7 +117,7 @@ que tienen guardada y la página se ve rota hasta que pasa la caché.
 index.html
 css/style.css
 js/script.js
-assets/fonts/   Big Shoulders Display (titulares y neones), Instrument Sans (texto), IBM Plex Mono (ticket y etiquetas)
+assets/fonts/   Big Shoulders Display (titulares y neones), Instrument Sans (texto), IBM Plex Mono (precios con IVA y etiquetas)
 assets/shots/   capturas de cada web
 assets/img/     favicon, silueta de la ciudad y la imagen para compartir
 ```

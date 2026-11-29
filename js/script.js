@@ -7,8 +7,7 @@
  * cabecera y menú móvil (aquí el panel aparece por debajo de 900 px).
  * Nuevo:
  *  - initNeon:    los letreros de las tiendas se encienden al verlos.
- *  - initCircuit: la corriente recorre el cable y enciende las bombillas.
- *  - initTicket:  pone la fecha de hoy en el ticket del precio.
+ *  - initBilling: interruptor "Pago único / Mensual" de los precios.
  *  - initIntro:   entrada de la primera visita (interruptor con sonido).
  */
 (function () {
@@ -31,8 +30,7 @@
     safeRun(initMenu);
     safeRun(initWhatsAppLinks);
     safeRun(initNeon);
-    safeRun(initCircuit);
-    safeRun(initTicket);
+    safeRun(initBilling);
   }
 
   function safeRun(fn) {
@@ -287,15 +285,34 @@
   }
 
   /* =====================================================================
-   * Cómo funciona: la corriente enciende las bombillas una tras otra
-   * (los retrasos de cada bombilla están en el CSS)
+   * Precios: interruptor "Pago único / Mensual"
+   * Sin JavaScript se ven las cuatro tarjetas; con él, el CSS oculta las de
+   * la forma de pago que no está elegida (clase is-filtered + data-show).
    * =================================================================== */
-  function initCircuit() {
-    var circuit = document.querySelector("[data-circuit]");
-    if (!circuit) return;
-    whenVisible([circuit], 0.35, function (el) {
-      el.classList.add("is-on");
+  function initBilling() {
+    var group = document.querySelector("[data-billing]");
+    var plans = document.getElementById("plans");
+    if (!group || !plans) return;
+
+    var options = group.querySelectorAll("[data-billing-option]");
+
+    function show(kind) {
+      plans.setAttribute("data-show", kind);
+      options.forEach(function (option) {
+        var active = option.getAttribute("data-billing-option") === kind;
+        option.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    }
+
+    options.forEach(function (option) {
+      option.addEventListener("click", function () {
+        show(option.getAttribute("data-billing-option"));
+      });
     });
+
+    show(plans.getAttribute("data-show") || "once");
+    plans.classList.add("is-filtered");
+    group.hidden = false;
   }
 
   /* =====================================================================
@@ -465,12 +482,4 @@
     }, 2000);
   }
 
-  /* =====================================================================
-   * Fecha del ticket
-   * =================================================================== */
-  function initTicket() {
-    var el = document.querySelector("[data-ticket-date]");
-    if (!el) return;
-    el.textContent = new Intl.DateTimeFormat("es-ES", { day: "2-digit", month: "2-digit", year: "numeric" }).format(new Date());
-  }
 })();
