@@ -775,7 +775,7 @@ button {
   height: var(--ground-h);
   background:
     /* Luz de la farola sobre la acera */
-    radial-gradient(28% 160% at calc(100% - clamp(1rem, 12vw, 13rem) - 40px) 0%, rgba(255, 205, 130, 0.22), transparent 70%),
+    radial-gradient(28% 160% at calc(100% - clamp(0.5rem, 6vw, 7rem) - 170px) 0%, rgba(255, 205, 130, 0.22), transparent 70%),
     /* Juntas de las baldosas */
     repeating-linear-gradient(90deg, transparent 0 58px, rgba(0, 0, 0, 0.35) 58px 60px),
     linear-gradient(#262d42, #1a2032);
@@ -783,84 +783,52 @@ button {
   box-shadow: 0 8px 0 #0f1424; /* la calzada empieza justo debajo */
 }
 
-/* Farola dibujada con CSS: poste, cabeza y cono de luz */
+/* Farola: la ilustración (assets/img/lamp.webp) y, encima, la luz con CSS.
+   La luz va aparte para poder encenderla con parpadeo tras la entrada.
+   El dibujo está reflejado: el poste queda a la derecha (87 % del ancho) y
+   el brazo apunta hacia el texto. La tira de luz está al 29 % del ancho y
+   al 6 % del alto. */
 .lamp {
   position: absolute;
-  right: clamp(1rem, 12vw, 13rem);
+  right: clamp(0.5rem, 6vw, 7rem);
   bottom: calc(var(--ground-h) - 2px);
   z-index: 2;
-  width: 80px;
   height: 74%;
+  aspect-ratio: 394 / 1100;
 }
 
-.lamp__pole {
-  position: absolute;
-  left: 50%;
-  top: 30px;
-  bottom: 0;
-  width: 7px;
-  transform: translateX(-50%);
-  background: linear-gradient(90deg, #1a2034, #3b4664 50%, #161c2e);
+.lamp__img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
 }
 
-/* Base del poste */
-.lamp__pole::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 26px;
-  height: 22px;
-  transform: translateX(-50%);
-  background: #1d2439;
-  clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
-}
-
-.lamp__head {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: 70px;
-  height: 32px;
-  transform: translateX(-50%);
-  background: linear-gradient(#323c5a, #232b44);
-  clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%);
-}
-
-/* Bombilla: la línea encendida bajo la cabeza */
-.lamp__head::after {
-  content: "";
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  bottom: 0;
-  height: 5px;
-  background: #fff3d1;
-}
-
+/* Cono de luz que sale de la tira de la cabeza */
 .lamp__light {
   position: absolute;
-  left: 50%;
-  top: 30px;
+  left: 29%;
+  top: 6%;
   width: min(760px, 70vw);
-  height: calc(100% - 30px);
+  height: 94%;
   transform: translateX(-50%);
   background: linear-gradient(rgba(255, 214, 140, 0.3), rgba(255, 200, 116, 0.06) 70%, rgba(255, 200, 116, 0));
-  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%);
   pointer-events: none;
   animation: lamp-on 1.4s 0.3s steps(1, end) both;
 }
 
-/* Halo alrededor de la bombilla */
+/* Halo alrededor de la cabeza */
 .lamp::before {
   content: "";
   position: absolute;
-  left: 50%;
-  top: -40px;
+  z-index: 2;
+  left: 29%;
+  top: 5.5%;
   width: 220px;
-  height: 160px;
-  transform: translateX(-50%);
-  background: radial-gradient(closest-side, rgba(255, 210, 130, 0.45), rgba(255, 210, 130, 0));
+  height: 140px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(255, 210, 130, 0.4), rgba(255, 210, 130, 0));
   pointer-events: none;
   animation: lamp-on 1.4s 0.3s steps(1, end) both;
 }
@@ -877,9 +845,9 @@ button {
 
 @media (max-width: 899px) {
   .lamp {
-    right: 1.2rem;
-    height: 46%;
-    opacity: 0.75;
+    right: 0;
+    height: 33%; /* más baja: la cabeza no debe tocar los botones */
+    opacity: 0.8;
   }
 }
 
