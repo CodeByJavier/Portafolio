@@ -7,7 +7,7 @@
  * cabecera y menú móvil (aquí el panel aparece por debajo de 900 px).
  * Nuevo:
  *  - initNeon:    los letreros de las tiendas se encienden al verlos.
- *  - initBilling: interruptor "Pago único / Mensual" de los precios.
+ *  - initBilling: interruptor "Mensual / Pago único" de los precios.
  *  - initIntro:   entrada de la primera visita (interruptor con sonido).
  */
 (function () {
@@ -285,7 +285,7 @@
   }
 
   /* =====================================================================
-   * Precios: interruptor "Pago único / Mensual"
+   * Precios: interruptor "Mensual / Pago único"
    * Sin JavaScript se ven las cuatro tarjetas; con él, el CSS oculta las de
    * la forma de pago que no está elegida (clase is-filtered + data-show).
    * =================================================================== */
@@ -310,7 +310,7 @@
       });
     });
 
-    show(plans.getAttribute("data-show") || "once");
+    show(plans.getAttribute("data-show") || "monthly");
     plans.classList.add("is-filtered");
     group.hidden = false;
   }
